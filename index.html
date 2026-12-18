@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Arthur's Classroom Lab｜國小教學工具、班級經營系統、互動遊戲與生活工具作品入口網。">
+  <meta name="theme-color" content="#1A1838">
+  <title>Arthur's Classroom Lab｜教學與創作作品集</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Noto+Sans+TC:wght@400;500;700&family=Noto+Serif+TC:wght@500;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="bg.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="bg" aria-hidden="true"></div>
+  <div class="shade" aria-hidden="true"></div>
+
+  <div class="wrap">
+    <!-- Floating Glass Header -->
+    <header class="glass topbar">
+      <a class="brand" href="#top" aria-label="回到頁首">
+        <svg class="brand-icon" viewBox="0 0 28 28" fill="none" aria-hidden="true">
+          <path d="M14 2.5L16.8 10.2L24.5 13L16.8 15.8L14 23.5L11.2 15.8L3.5 13L11.2 10.2L14 2.5Z" stroke="#FFE7A8" stroke-width="1.8" stroke-linejoin="round" fill="rgba(255,231,168,0.18)"/>
+          <circle cx="22" cy="6" r="1.5" fill="#FFE7A8"/>
+          <circle cx="6.5" cy="21" r="1.2" fill="#FFE7A8" opacity="0.75"/>
+        </svg>
+        <span class="brand-name">Arthur's Classroom Lab</span>
+      </a>
+      <nav aria-label="主選單">
+        <a href="#flagship">精選作品</a>
+        <a href="#live">已上架</a>
+        <a href="#upcoming">開發中</a>
+        <a href="#about">關於與聯絡</a>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section id="top" class="hero">
+      <div class="hero-badge glass">
+        <span class="badge-dot"></span>
+        <span>GitHub 作品入口網 · arthur0213-tech</span>
+      </div>
+      <h1 class="serif">從一間教室出發，<br>打造溫暖好用的每一件工具。</h1>
+      <p class="hero-lead">
+        這裡收錄我為國小課堂、班級經營與日常生活親手打造的網頁作品。
+        免安裝、打開瀏覽器就能直接上手，陪孩子一起快樂學習，也讓備課與日常更省心。
+      </p>
+      <div class="hero-actions">
+        <a class="btn" href="#flagship">看精選作品</a>
+        <a class="btn-ghost glass" href="#live">瀏覽全部作品</a>
+      </div>
+    </section>
+
+    <!-- Flagship Recommended Projects -->
+    <section id="flagship" class="sec">
+      <div class="sec-head">
+        <h2 class="serif">精選作品</h2>
+        <p class="muted">目前課堂與班級最常使用的代表作品，點選即可直接開啟使用。</p>
+      </div>
+      <div id="flagship-grid" class="grid-flag"></div>
+    </section>
+
+    <!-- All Live Projects -->
+    <section id="live" class="sec">
+      <div class="sec-head">
+        <h2 class="serif">已上架作品</h2>
+        <p class="muted">所有已部署至 GitHub Pages 與 Firebase 的線上工具。點擊卡片可查看詳細介紹與原始碼。</p>
+      </div>
+      <div id="live-chips" class="chips" role="group" aria-label="依分類篩選已上架作品"></div>
+      <div id="live-grid" class="grid-all"></div>
+    </section>
+
+    <!-- Upcoming / In-Progress Projects -->
+    <section id="upcoming" class="sec">
+      <div class="sec-head">
+        <h2 class="serif">尚未上架・開發中</h2>
+        <p class="muted">正在打磨中，或目前僅在本機與班級內部試用的實驗作品。點擊卡片搶先看簡介。</p>
+      </div>
+      <div id="upcoming-chips" class="chips" role="group" aria-label="依分類篩選開發中作品"></div>
+      <div id="upcoming-grid" class="grid-all"></div>
+    </section>
+
+    <!-- About & Contact -->
+    <section id="about" class="glass about">
+      <div class="about-copy">
+        <h2 class="serif">我是 Arthur</h2>
+        <p>
+          一位熱愛把教學點子變成真實網頁工具的實作派。從一年級注音練習卷、教育部標準筆順字卡、75 吋教室大螢幕早修控制台，到班級成績查詢與個人資產追蹤，希望每一件小工具都能為課堂與生活帶來一點星光般的便利。
+        </p>
+      </div>
+      <div class="about-actions">
+        <a class="btn" href="https://github.com/arthur0213-tech" target="_blank" rel="noopener noreferrer">
+          到 GitHub 找我 →
+        </a>
+      </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+      <span>Arthur's Classroom Lab　Design &amp; Code by Arthur</span>
+      <span>Hosted on <a href="https://github.com/arthur0213-tech" target="_blank" rel="noopener noreferrer">GitHub Pages</a></span>
+    </footer>
+  </div>
+
+  <!-- Project Detail Modal -->
+  <div id="modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="d-title" hidden>
+    <div class="modal-backdrop" data-close="true"></div>
+    <div class="dialog" role="document">
+      <div id="d-media" class="d-media">
+        <button id="d-close" class="d-close" type="button" aria-label="關閉視窗">✕</button>
+      </div>
+      <div class="d-body">
+        <div class="d-meta-row">
+          <span class="cat-tag"><span id="d-dot" class="dot"></span><span id="d-cat"></span></span>
+          <span id="d-status" class="status-pill"></span>
+        </div>
+        <h3 id="d-title" class="serif d-title"></h3>
+        <p id="d-en" class="d-en"></p>
+        <p id="d-desc" class="d-desc"></p>
+        <div id="d-highlights" class="d-highlights"></div>
+        <div id="d-info" class="d-info muted"></div>
+        <div id="d-actions" class="d-actions"></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="thumbs.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
