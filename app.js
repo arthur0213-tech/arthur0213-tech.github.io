@@ -10,7 +10,7 @@
   const THUMBS = window.PROJECT_THUMBS || {};
 
   // 想暫時隱藏某個作品，只要加上 hidden: true 即可
-  // 外部網站（如 Cloudflare Workers）不需填 repo 與預覽圖，會自動隱藏原始碼按鈕並顯示漸層首字封面
+  // 新增任何外部網站（如 Cloudflare Workers）不需預覽圖，會自動顯示漸層首字封面
   const LIVE_PROJECTS = [
     {
       id: 'class-morning-helper',
@@ -23,7 +23,6 @@
       audience: '國小導師・班級教室大螢幕',
       highlights: ['75 吋觸控最佳化', '大字注音聯絡簿', '簽到打卡', '多班級同步'],
       url: 'https://arthur0213-tech.github.io/class-morning-helper/',
-      repo: 'https://github.com/arthur0213-tech/class-morning-helper',
       status: '上線中',
     },
     {
@@ -37,7 +36,6 @@
       audience: '國中小導師・家長查詢專區',
       highlights: ['Firebase 雲端同步', '組距直方圖', '放假前保護排程', '教師後台管理'],
       url: 'https://grade-system-103.web.app',
-      repo: 'https://github.com/arthur0213-tech/grade-system-firebase',
       status: '上線中',
     },
     {
@@ -51,7 +49,6 @@
       audience: '低年級教師・家長自學列印',
       highlights: ['教育部標準筆順', '姓名練習簿', '護貝白板卡', 'A4 一鍵列印'],
       url: 'https://arthur0213-tech.github.io/moe-stroke-worksheet-generator/',
-      repo: 'https://github.com/arthur0213-tech/moe-stroke-worksheet-generator',
       status: '上線中',
     },
     {
@@ -65,7 +62,6 @@
       audience: '國小一年級・注音啟蒙教學',
       highlights: ['田字格描紅', '自訂注音組合', '清楚字距排版', '直接列印'],
       url: 'https://arthur0213-tech.github.io/bopomofo-generator/',
-      repo: 'https://github.com/arthur0213-tech/bopomofo-generator',
       status: '上線中',
     },
     {
@@ -79,7 +75,6 @@
       audience: '國小一年級・班級共讀推廣',
       highlights: ['一頁四本省紙', '標準直式注音', '低書寫門檻', '同學分享簽名'],
       url: 'https://arthur0213-tech.github.io/grade1-reading-worksheet/',
-      repo: 'https://github.com/arthur0213-tech/grade1-reading-worksheet',
       status: '上線中',
     },
     {
@@ -93,7 +88,6 @@
       audience: '班級活動佈置・情緒教育',
       highlights: ['3D 立體光影', '情緒色彩主題', '批次匯出', '班級回憶牆'],
       url: 'https://arthur0213-tech.github.io/103/',
-      repo: 'https://github.com/arthur0213-tech/103',
       status: '上線中',
     },
   ];
@@ -267,16 +261,12 @@
     dInfo.textContent = `適用對象：${item.audience}`;
 
     if (isLive) {
-      const repoBtn = item.repo
-        ? `<a class="btn-ghost" href="${item.repo}" target="_blank" rel="noopener noreferrer">GitHub 原始碼</a>`
-        : '';
       dActions.innerHTML = `
         <a class="btn" href="${item.url}" target="_blank" rel="noopener noreferrer">開啟作品 →</a>
-        ${repoBtn}
       `;
     } else {
       dActions.innerHTML = `
-        <a class="btn-ghost" href="https://github.com/arthur0213-tech" target="_blank" rel="noopener noreferrer">追蹤 GitHub 最新動態</a>
+        <span class="status-pill">製作中，敬請期待</span>
       `;
     }
 
