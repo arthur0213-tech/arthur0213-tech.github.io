@@ -151,5 +151,50 @@
         <text x="360" y="388" text-anchor="middle" fill="#FFE7A8" font-family="serif" font-size="22" font-weight="700">Inside Out 3D Memory Orb Studio</text>
       </svg>
     `),
+
+    'mandarin-1a-classroom': svgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450">
+        <defs><linearGradient id="g8" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#3B2448"/><stop offset="100%" stop-color="#1E1B3A"/></linearGradient></defs>
+        <rect width="720" height="450" fill="url(#g8)"/>
+        <rect x="36" y="30" width="648" height="390" rx="22" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+        <rect x="64" y="56" width="150" height="32" rx="16" fill="rgba(243,166,192,0.24)"/>
+        <text x="139" y="77" text-anchor="middle" fill="#F3A6C0" font-family="sans-serif" font-size="14" font-weight="700">一上國語・教師端</text>
+        <text x="64" y="132" fill="#F6F2FB" font-family="serif" font-size="28" font-weight="700">一年級國語互動教室</text>
+        <g transform="translate(64, 162)">
+          <rect x="0" y="0" width="176" height="196" rx="16" fill="rgba(255,255,255,0.1)" stroke="rgba(255,231,168,0.35)"/>
+          <text x="88" y="108" text-anchor="middle" fill="#FFE7A8" font-family="serif" font-size="76" font-weight="700">國</text>
+          <text x="88" y="160" text-anchor="middle" fill="#DCD5EB" font-family="sans-serif" font-size="15">課文與生字互動</text>
+          <rect x="200" y="0" width="392" height="88" rx="14" fill="rgba(243,166,192,0.16)"/>
+          <text x="224" y="38" fill="#FFE7A8" font-family="sans-serif" font-size="17" font-weight="700">ㄅ ㄆ ㄇ 拼讀與課堂即時作答</text>
+          <rect x="224" y="54" width="240" height="10" rx="5" fill="#F6F2FB" opacity="0.45"/>
+          <rect x="200" y="108" width="186" height="88" rx="14" fill="rgba(159,216,184,0.18)"/>
+          <text x="293" y="158" text-anchor="middle" fill="#9FD8B8" font-family="sans-serif" font-size="18" font-weight="700">課堂派題</text>
+          <rect x="406" y="108" width="186" height="88" rx="14" fill="#FFE7A8"/>
+          <text x="499" y="158" text-anchor="middle" fill="#2A2350" font-family="sans-serif" font-size="18" font-weight="700">即時回饋</text>
+        </g>
+      </svg>
+    `),
+
+    'math-1a-classroom': svgUri(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450">
+        <defs><linearGradient id="g9" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B3B48"/><stop offset="100%" stop-color="#191D3D"/></linearGradient></defs>
+        <rect width="720" height="450" fill="url(#g9)"/>
+        <rect x="36" y="30" width="648" height="390" rx="22" fill="rgba(255,255,255,0.08)" stroke="rgba(255,255,255,0.18)"/>
+        <rect x="64" y="56" width="150" height="32" rx="16" fill="rgba(127,200,214,0.24)"/>
+        <text x="139" y="77" text-anchor="middle" fill="#7FC8D6" font-family="sans-serif" font-size="14" font-weight="700">一上數學・教師端</text>
+        <text x="64" y="132" fill="#F6F2FB" font-family="serif" font-size="28" font-weight="700">一年級數學互動教室</text>
+        <g transform="translate(64, 162)">
+          <rect x="0" y="0" width="176" height="196" rx="16" fill="rgba(255,255,255,0.1)" stroke="rgba(127,200,214,0.4)"/>
+          <text x="88" y="108" text-anchor="middle" fill="#FFE7A8" font-family="serif" font-size="76" font-weight="700">數</text>
+          <text x="88" y="160" text-anchor="middle" fill="#DCD5EB" font-family="sans-serif" font-size="15">數與量互動操作</text>
+          <rect x="200" y="0" width="392" height="88" rx="14" fill="rgba(127,200,214,0.16)"/>
+          <text x="224" y="52" fill="#FFE7A8" font-family="sans-serif" font-size="28" font-weight="700">3 + 5 = 8　　10 − 4 = 6</text>
+          <rect x="200" y="108" width="186" height="88" rx="14" fill="rgba(159,216,184,0.18)"/>
+          <text x="293" y="158" text-anchor="middle" fill="#9FD8B8" font-family="sans-serif" font-size="18" font-weight="700">動態教具</text>
+          <rect x="406" y="108" width="186" height="88" rx="14" fill="#FFE7A8"/>
+          <text x="499" y="158" text-anchor="middle" fill="#2A2350" font-family="sans-serif" font-size="18" font-weight="700">課堂互動</text>
+        </g>
+      </svg>
+    `),
   };
 })();
