@@ -10,6 +10,7 @@
   const THUMBS = window.PROJECT_THUMBS || {};
 
   // 想暫時隱藏某個作品，只要加上 hidden: true 即可
+  // 外部網站（如 Cloudflare Workers）不需填 repo 與預覽圖，會自動隱藏原始碼按鈕並顯示漸層首字封面
   const LIVE_PROJECTS = [
     {
       id: 'class-morning-helper',
@@ -115,12 +116,14 @@
   // Render Flagship section
   const flagshipGrid = document.getElementById('flagship-grid');
   visibleLive.filter((p) => p.flagship).forEach((p) => {
+    const thumbSrc = p.thumb || THUMBS[p.id];
+    const topMedia = thumbSrc
+      ? `<div class="thumb-wrap"><img class="thumb" src="${thumbSrc}" alt="${p.title} 預覽圖" loading="lazy"></div>`
+      : `<div class="thumb-wrap"><span class="ph" style="background:${makePlaceholderBg(p.cat)}">${p.initial || p.title.slice(0, 1)}</span></div>`;
     const article = document.createElement('article');
     article.className = 'card-flag glass lift';
     article.innerHTML = `
-      <div class="thumb-wrap">
-        <img class="thumb" src="${THUMBS[p.id] || ''}" alt="${p.title} 預覽圖" loading="lazy">
-      </div>
+      ${topMedia}
       <div class="card-flag-body">
         <span class="cat-tag"><span class="dot" style="background:${getColor(p.cat)}"></span>${p.cat}</span>
         <h3 class="serif">${p.title}</h3>
@@ -169,9 +172,10 @@
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'card glass lift';
-        const topMedia = isLive
-          ? `<img class="thumb" src="${THUMBS[p.id] || ''}" alt="${p.title} 預覽圖" loading="lazy">`
-          : `<span class="ph" style="background:${makePlaceholderBg(p.cat)}">${p.initial}</span>`;
+        const thumbSrc = p.thumb || THUMBS[p.id];
+        const topMedia = isLive && thumbSrc
+          ? `<img class="thumb" src="${thumbSrc}" alt="${p.title} 預覽圖" loading="lazy">`
+          : `<span class="ph" style="background:${makePlaceholderBg(p.cat)}">${p.initial || p.title.slice(0, 1)}</span>`;
         btn.innerHTML = `
           ${topMedia}
           <span class="body">
@@ -233,10 +237,11 @@
       if (child !== dClose) child.remove();
     });
 
-    if (isLive && THUMBS[item.id]) {
+    const thumbSrc = item.thumb || THUMBS[item.id];
+    if (isLive && thumbSrc) {
       const img = document.createElement('img');
       img.className = 'thumb';
-      img.src = THUMBS[item.id];
+      img.src = thumbSrc;
       img.alt = `${item.title} 預覽圖`;
       dMedia.insertBefore(img, dClose);
     } else {
@@ -262,9 +267,12 @@
     dInfo.textContent = `適用對象：${item.audience}`;
 
     if (isLive) {
+      const repoBtn = item.repo
+        ? `<a class="btn-ghost" href="${item.repo}" target="_blank" rel="noopener noreferrer">GitHub 原始碼</a>`
+        : '';
       dActions.innerHTML = `
         <a class="btn" href="${item.url}" target="_blank" rel="noopener noreferrer">開啟作品 →</a>
-        <a class="btn-ghost" href="${item.repo}" target="_blank" rel="noopener noreferrer">GitHub 原始碼</a>
+        ${repoBtn}
       `;
     } else {
       dActions.innerHTML = `
