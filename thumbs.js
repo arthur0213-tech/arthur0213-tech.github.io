@@ -151,24 +151,5 @@
         <text x="360" y="388" text-anchor="middle" fill="#FFE7A8" font-family="serif" font-size="22" font-weight="700">Inside Out 3D Memory Orb Studio</text>
       </svg>
     `),
-
-    'tw-stock-portfolio': svgUri(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 450">
-        <defs><linearGradient id="g7" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1B2238"/><stop offset="100%" stop-color="#121829"/></linearGradient></defs>
-        <rect width="720" height="450" fill="url(#g7)"/>
-        <rect x="34" y="30" width="652" height="390" rx="20" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.14)"/>
-        <rect x="60" y="56" width="186" height="86" rx="14" fill="rgba(246,179,138,0.16)"/>
-        <rect x="266" y="56" width="186" height="86" rx="14" fill="rgba(159,216,184,0.16)"/>
-        <rect x="472" y="56" width="186" height="86" rx="14" fill="rgba(127,200,214,0.16)"/>
-        <text x="80" y="90" fill="#F6B38A" font-family="sans-serif" font-size="13">總資產市值</text>
-        <text x="80" y="124" fill="#F6F2FB" font-family="sans-serif" font-size="22" font-weight="700">NT$ Portfolio</text>
-        <text x="286" y="90" fill="#9FD8B8" font-family="sans-serif" font-size="13">借券收益</text>
-        <text x="286" y="124" fill="#9FD8B8" font-family="sans-serif" font-size="22" font-weight="700">+ Lending</text>
-        <text x="492" y="90" fill="#7FC8D6" font-family="sans-serif" font-size="13">跨券商整合</text>
-        <text x="492" y="124" fill="#F6F2FB" font-family="sans-serif" font-size="22" font-weight="700">Multi-Broker</text>
-        <polyline points="72,356 155,326 238,340 322,276 405,292 488,224 572,238 648,176" fill="none" stroke="#FFE7A8" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
-        <circle cx="648" cy="176" r="7" fill="#FFE7A8"/>
-      </svg>
-    `),
   };
 })();

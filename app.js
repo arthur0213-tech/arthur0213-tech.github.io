@@ -9,6 +9,7 @@
 
   const THUMBS = window.PROJECT_THUMBS || {};
 
+  // 想暫時隱藏某個作品，只要加上 hidden: true 即可
   const LIVE_PROJECTS = [
     {
       id: 'class-morning-helper',
@@ -94,60 +95,10 @@
       repo: 'https://github.com/arthur0213-tech/103',
       status: '上線中',
     },
-    {
-      id: 'tw-stock-portfolio',
-      flagship: false,
-      title: '跨券商股票與借券資產管理',
-      en: 'Portfolio & Stock Lending Tracker',
-      cat: '生活工具',
-      summary: '整合多家券商持股與借券收益追蹤系統',
-      desc: '一站式統整跨券商台股持股、成本損益與借券出借收益，以直覺化圖表掌握資產配置與現金流變化。',
-      audience: '個人理財・多券商投資人',
-      highlights: ['跨券商整合', '借券收益追蹤', '資產配置圖表', '純前端隱私'],
-      url: 'https://arthur0213-tech.github.io/tw-stock-portfolio/',
-      repo: 'https://github.com/arthur0213-tech/tw-stock-portfolio',
-      status: '上線中',
-    },
   ];
 
-  const UPCOMING_PROJECTS = [
-    {
-      id: 'zhuyin-monster-3d',
-      initial: '注',
-      title: '注音小怪物 3D 大冒險',
-      en: 'Bopomofo Monster 3D Adventure',
-      cat: '互動遊戲',
-      summary: '探索五個 3D 世界，用注音解開星光機關',
-      desc: '使用 Three.js 打造的低年級注音 3D 冒險遊戲。孩子操控小藍怪物在五個奇幻世界中自由探索、拼讀注音機關、收集星光寶物，全程自動存檔且不怕答錯。',
-      audience: '國小一年級・課堂與居家自學',
-      highlights: ['Three.js 3D 場景', '五大冒險世界', '語音提示', '自動存檔'],
-      status: '開發中',
-    },
-    {
-      id: 'math-g1-review',
-      initial: '數',
-      title: '國小數學一上全冊互動複習',
-      en: 'Grade 1 Math Interactive Review Deck',
-      cat: '教學工具',
-      summary: '拖動滑桿就會動的 108 課綱視覺化簡報',
-      desc: '一頁一重點的國小一年級上學期數學全冊複習框架，左欄講觀念、右欄放動態 SVG 教具，內建雷射筆、5 色畫筆與投影自動縮放，上課講解超順手。',
-      audience: '國小一年級・數學段考複習',
-      highlights: ['動態 SVG 教具', '雷射筆與畫筆', '投影自動縮放', '純前端零建置'],
-      status: '開發中',
-    },
-    {
-      id: 'strike-zone-app',
-      initial: '球',
-      title: '電子好球帶訓練系統',
-      en: 'Electronic Strike Zone Trainer',
-      cat: '互動創作',
-      summary: '國小棒球隊投球進壘點與好壞球紀錄工具',
-      desc: '為國小少棒隊設計的電子好球帶與投球訓練輔助介面，協助教練與小球員視覺化檢視每一球的進壘位置與好壞球比例。',
-      audience: '國小棒球隊・日常投球訓練',
-      highlights: ['九宮格好球帶', '落點視覺化', '訓練紀錄', '行動裝置友善'],
-      status: '開發中',
-    },
-  ];
+  // 未來若有想預告的開發中作品，新增到此陣列即可自動顯示「開發中」區塊
+  const UPCOMING_PROJECTS = [];
 
   function getColor(cat) {
     return CAT_COLORS[cat] || '#FFE7A8';
@@ -158,8 +109,12 @@
     return `radial-gradient(circle at 30% 25%, rgba(255,255,255,.35), ${c} 55%, rgba(40,34,84,.92) 100%)`;
   }
 
+  const visibleLive = LIVE_PROJECTS.filter((p) => !p.hidden);
+  const visibleUpcoming = UPCOMING_PROJECTS.filter((p) => !p.hidden);
+
+  // Render Flagship section
   const flagshipGrid = document.getElementById('flagship-grid');
-  LIVE_PROJECTS.filter((p) => p.flagship).forEach((p) => {
+  visibleLive.filter((p) => p.flagship).forEach((p) => {
     const article = document.createElement('article');
     article.className = 'card-flag glass lift';
     article.innerHTML = `
@@ -182,7 +137,7 @@
   flagshipGrid.addEventListener('click', (e) => {
     const btn = e.target.closest('[data-open-live]');
     if (!btn) return;
-    const item = LIVE_PROJECTS.find((p) => p.id === btn.dataset.openLive);
+    const item = visibleLive.find((p) => p.id === btn.dataset.openLive);
     if (item) openModal(item, true);
   });
 
@@ -235,18 +190,27 @@
   }
 
   setupFilterableSection({
-    projects: LIVE_PROJECTS,
+    projects: visibleLive,
     chipsEl: document.getElementById('live-chips'),
     gridEl: document.getElementById('live-grid'),
     isLive: true,
   });
 
-  setupFilterableSection({
-    projects: UPCOMING_PROJECTS,
-    chipsEl: document.getElementById('upcoming-chips'),
-    gridEl: document.getElementById('upcoming-grid'),
-    isLive: false,
-  });
+  const upcomingSec = document.getElementById('upcoming');
+  const navUpcoming = document.getElementById('nav-upcoming');
+  if (visibleUpcoming.length > 0) {
+    upcomingSec.hidden = false;
+    if (navUpcoming) navUpcoming.hidden = false;
+    setupFilterableSection({
+      projects: visibleUpcoming,
+      chipsEl: document.getElementById('upcoming-chips'),
+      gridEl: document.getElementById('upcoming-grid'),
+      isLive: false,
+    });
+  } else {
+    upcomingSec.hidden = true;
+    if (navUpcoming) navUpcoming.hidden = true;
+  }
 
   const modal = document.getElementById('modal');
   const dMedia = document.getElementById('d-media');
